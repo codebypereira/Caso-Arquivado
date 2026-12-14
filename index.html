@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caso Arquivado - passo 4</title>
+  <title>Caso Arquivado - passo 5</title>
+
+  <!-- Estilo dos botões por cima da câmara (no passo 6 passamos isto para um ficheiro CSS) -->
+  <style>
+    .barra { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 10;
+             display: flex; gap: 8px; }
+    .barra button { flex: 1; min-height: 52px; border: 0; border-radius: 12px; font-size: 16px;
+                    font-weight: bold; background: #f4ecd8; color: #2a211a; }
+    /* esconde o botão de ecrã inteiro do A-Frame, que ficava por cima dos nossos botões */
+    .a-enter-vr, .a-enter-ar { display: none !important; }
+  </style>
 
   <!-- A-Frame: cria a cena 3D com tags HTML -->
   <script src="libs/aframe-1.5.0.min.js"></script>
@@ -15,6 +25,12 @@
   <script src="app.js"></script>
 </head>
 <body>
+  <!-- Botões da prova B. Começam escondidos (hidden) e aparecem quando a câmara vê o bilhete. -->
+  <div id="botoes-bilhete" class="barra" hidden>
+    <button id="btn-uv">🔦 Lanterna UV</button>
+    <button id="btn-depoimento">🎙️ Ouvir depoimento</button>
+  </div>
+
   <!-- targets.mind tem agora as 3 provas, por esta ordem: 0 = cena, 1 = bilhete, 2 = mapa -->
   <a-scene mindar-image="imageTargetSrc: targets.mind" vr-mode-ui="enabled: false">
 
@@ -24,6 +40,7 @@
       <img id="img-pista-lanterna" src="pista-lanterna.png">
       <img id="img-pista-cera" src="pista-cera.png">
       <img id="img-pista-pegadas" src="pista-pegadas.png">
+      <img id="img-tinta" src="tinta-invisivel.png">
     </a-assets>
 
     <!-- A câmara agora tem um "cursor": deteta toques no ecrã sobre objetos 3D.
@@ -57,9 +74,12 @@
     </a-entity>
 
     <!-- PROVA B (1): bilhete manuscrito
-         Por agora só um retângulo roxo por cima do bilhete (no passo 5 vira a tinta invisível) -->
-    <a-entity mindar-image-target="targetIndex: 1">
-      <a-plane color="purple" width="0.7" height="0.7" opacity="0.5" position="0 0 0.01"></a-plane>
+         mostrar-botoes: componente do app.js que mostra os botões quando a câmara vê esta prova.
+         luz-uv: um véu escuro que "apaga" o bilhete quando a lanterna liga.
+         tinta: a mensagem escondida. Começa com opacity 0 (invisível). -->
+    <a-entity mindar-image-target="targetIndex: 1" mostrar-botoes="painel: botoes-bilhete">
+      <a-plane id="luz-uv" color="#160628" width="0.8" height="0.82" opacity="0" position="0 0 0.005"></a-plane>
+      <a-image id="tinta" src="#img-tinta" width="0.72" height="0.585" opacity="0" position="0.02 0.02 0.01"></a-image>
     </a-entity>
 
     <!-- PROVA C (2): mapa da vila

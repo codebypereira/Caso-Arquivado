@@ -91,8 +91,28 @@ Conceitos:
 - O evento `click` funciona tanto com o rato como com o dedo no telemóvel.
 - O texto das pistas está em imagens (PNG) porque o texto 3D do A-Frame não mostra bem os acentos.
 
+## Passo 5: lanterna UV e depoimento (FEITO)
+
+Objetivo: duas interações novas na prova B, com botões no ecrã, e o áudio (um dos tipos de multimédia).
+
+Ficheiro novo:
+- `tinta-invisivel.png`: a mensagem escrita a "tinta invisível" (roxo brilhante, fundo transparente).
+
+O que mudou:
+- `index.html`: um `div` com 2 botões (`hidden` no início) e um bocado de CSS num `<style>`.
+  Na prova B, o retângulo roxo deu lugar a um véu escuro (`luz-uv`) e à imagem da tinta, ambos com `opacity="0"`.
+- `app.js`:
+  - componente `mostrar-botoes`: mostra os botões com o evento `targetFound` do MindAR e esconde com `targetLost`;
+  - `alternarUV()`: liga/desliga a lanterna, animando a opacidade da tinta (0 → 1) e do véu;
+  - `ouvirDepoimento()`: o browser lê o depoimento em voz alta com `speechSynthesis` (Web Speech API), em `pt-PT`.
+
+Conceitos:
+- Botões HTML normais podem ficar por cima da câmara (`position: fixed`).
+- `setAttribute('animation', {...})` cria uma animação a partir do JavaScript.
+- A voz depende do telemóvel: se não tiver voz pt-PT, usa outra voz portuguesa ou a predefinida.
+  No relatório, podem dizer que numa versão final gravariam uma voz real em MP3.
+
 ## Próximos passos
 
-5. A lanterna UV e o depoimento em áudio.
 6. Ecrã inicial, botões e acusação.
 7. Testar no telemóvel, publicar no GitHub Pages, vídeo e relatório.
