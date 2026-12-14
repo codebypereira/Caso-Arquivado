@@ -8,7 +8,7 @@ Esta pasta é onde vamos construindo, um passo de cada vez.
 1. Abre um terminal nesta pasta (no Explorador: botão direito, "Abrir no Terminal").
 2. Corre `python -m http.server 8000`.
 3. Abre `http://localhost:8000` no Chrome e autoriza a câmara.
-4. Mostra a imagem `prova-a-cena.png` à webcam (impressa ou aberta no ecrã do telemóvel).
+4. Mostra uma das provas (`prova-a-cena.png`, `prova-b-bilhete.png`, `prova-c-mapa.png`) à webcam (impressa ou aberta no ecrã do telemóvel).
 
 Nota: é preciso usar o servidor. Se abrires o `index.html` com duplo clique, a câmara não funciona.
 
@@ -31,9 +31,25 @@ Conceitos:
 - As medidas contam a largura da imagem como 1, e o centro da imagem é `0 0 0`.
 - O atributo `animation` faz o cubo rodar (é uma "transformação", um dos requisitos).
 
+## Passo 2: as 3 provas (FEITO)
+
+Objetivo: a câmara reconhece as 3 provas e cada uma mostra um conteúdo diferente.
+
+- `targets.mind` tem agora as 3 imagens. No compilador online arrastam-se as 3 de uma vez, **por esta ordem**:
+  cena (0), bilhete (1), mapa (2). A ordem decide o `targetIndex`.
+- Prova A (0): o astrolábio roubado (dois anéis dourados, `a-torus`) a rodar sobre a vitrine vazia.
+- Prova B (1): um retângulo roxo meio transparente (`a-plane` com `opacity`). No passo 5 vira a tinta invisível.
+- Prova C (2): três esferas nos locais do percurso: Museu, Hotel Central e Cais.
+- Acrescentámos luzes (`a-light`) para os objetos 3D terem volume.
+
+Conceitos:
+- Cada prova é um `a-entity mindar-image-target` com o seu `targetIndex`.
+- Para pôr algo num sítio da imagem: `position="x y z"`. O x vai de -0.5 (esquerda) a 0.5 (direita),
+  o y é positivo para cima, e o z é a altura acima do papel.
+- Podemos agrupar objetos dentro de um `a-entity` e animar o grupo todo (é o que faz o astrolábio).
+
 ## Próximos passos
 
-2. As 3 provas: compilar as 3 imagens num só `targets.mind` e pôr conteúdo diferente em cada uma.
 3. O modelo GLB do suspeito a andar no mapa.
 4. Tocar nas pistas da cena do crime.
 5. A lanterna UV e o depoimento em áudio.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caso Arquivado - passo 1</title>
+  <title>Caso Arquivado - passo 2</title>
 
   <!-- A-Frame: cria a cena 3D com tags HTML -->
   <script src="libs/aframe-1.5.0.min.js"></script>
@@ -11,18 +11,35 @@
   <script src="libs/mindar-image-aframe-1.2.5.prod.js"></script>
 </head>
 <body>
-  <!-- mindar-image: ficheiro com as imagens "compiladas" que a câmara vai procurar -->
+  <!-- targets.mind tem agora as 3 provas, por esta ordem: 0 = cena, 1 = bilhete, 2 = mapa -->
   <a-scene mindar-image="imageTargetSrc: targets.mind" vr-mode-ui="enabled: false">
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-light type="ambient" intensity="1"></a-light>
+    <a-light type="directional" position="0 1 1" intensity="1.5"></a-light>
 
-    <!-- PROVA A (imagem 0 do targets.mind): tudo o que estiver aqui dentro aparece em cima dela.
-         Medidas: 1 = largura da imagem. O centro da imagem é o ponto 0 0 0. -->
+    <!-- PROVA A (0): fotografia da cena do crime
+         O astrolábio roubado aparece a rodar por cima da vitrine vazia -->
     <a-entity mindar-image-target="targetIndex: 0">
+      <a-entity position="0 0.17 0.1" animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+        <a-torus radius="0.09" radius-tubular="0.008" color="gold"></a-torus>
+        <a-torus radius="0.07" radius-tubular="0.006" color="gold" rotation="0 90 0"></a-torus>
+      </a-entity>
+    </a-entity>
 
-      <!-- Um cubo vermelho a rodar, só para provar que o reconhecimento funciona -->
-      <a-box color="red" width="0.3" height="0.3" depth="0.3" position="0 0 0.15"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 3000"></a-box>
+    <!-- PROVA B (1): bilhete manuscrito
+         Por agora só um retângulo roxo por cima do bilhete (no passo 5 vira a tinta invisível) -->
+    <a-entity mindar-image-target="targetIndex: 1">
+      <a-plane color="purple" width="0.7" height="0.7" opacity="0.5" position="0 0 0.01"></a-plane>
+    </a-entity>
+
+    <!-- PROVA C (2): mapa da vila
+         Três esferas nos locais do percurso: Museu, Hotel Central e Cais
+         (no passo 3 o suspeito em 3D vai andar entre estes pontos) -->
+    <a-entity mindar-image-target="targetIndex: 2">
+      <a-sphere color="red" radius="0.03" position="-0.3 0.263 0.03"></a-sphere>
+      <a-sphere color="orange" radius="0.03" position="-0.075 -0.05 0.03"></a-sphere>
+      <a-sphere color="blue" radius="0.03" position="0.262 -0.312 0.03"></a-sphere>
     </a-entity>
 
   </a-scene>
