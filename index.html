@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caso Arquivado - passo 3</title>
+  <title>Caso Arquivado - passo 4</title>
 
   <!-- A-Frame: cria a cena 3D com tags HTML -->
   <script src="libs/aframe-1.5.0.min.js"></script>
@@ -11,6 +11,8 @@
   <script src="libs/mindar-image-aframe-1.2.5.prod.js"></script>
   <!-- aframe-extras: traz o animation-mixer, que toca as animações que vêm dentro do GLB -->
   <script src="libs/aframe-extras-7.2.0.min.js"></script>
+  <!-- O nosso JavaScript (tem de vir depois do A-Frame) -->
+  <script src="app.js"></script>
 </head>
 <body>
   <!-- targets.mind tem agora as 3 provas, por esta ordem: 0 = cena, 1 = bilhete, 2 = mapa -->
@@ -19,9 +21,16 @@
     <!-- Ficheiros carregados uma vez, no início -->
     <a-assets>
       <a-asset-item id="mdl-suspeito" src="suspeito.glb"></a-asset-item>
+      <img id="img-pista-lanterna" src="pista-lanterna.png">
+      <img id="img-pista-cera" src="pista-cera.png">
+      <img id="img-pista-pegadas" src="pista-pegadas.png">
     </a-assets>
 
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <!-- A câmara agora tem um "cursor": deteta toques no ecrã sobre objetos 3D.
+         raycaster: só testa objetos com a classe "clicavel".
+         far: 100000 porque o MindAR põe as provas muito longe da câmara (mais de 1000 unidades). -->
+    <a-camera position="0 0 0" look-controls="enabled: false"
+      cursor="rayOrigin: mouse" raycaster="objects: .clicavel; far: 100000"></a-camera>
     <a-light type="ambient" intensity="1"></a-light>
     <a-light type="directional" position="0 1 1" intensity="1.5"></a-light>
 
@@ -32,6 +41,19 @@
         <a-torus radius="0.09" radius-tubular="0.008" color="gold"></a-torus>
         <a-torus radius="0.07" radius-tubular="0.006" color="gold" rotation="0 90 0"></a-torus>
       </a-entity>
+
+      <!-- As 3 pistas: círculos vermelhos em cima dos objetos da fotografia.
+           A classe "clicavel" deixa tocar neles e o componente "pista" (no app.js) diz o que acontece. -->
+      <a-circle class="clicavel" pista="imagem: #img-pista-lanterna" color="red" opacity="0.6" radius="0.06"
+        position="-0.2625 -0.15 0.02"></a-circle>
+      <a-circle class="clicavel" pista="imagem: #img-pista-cera" color="red" opacity="0.6" radius="0.06"
+        position="-0.006 -0.1875 0.02"></a-circle>
+      <a-circle class="clicavel" pista="imagem: #img-pista-pegadas" color="red" opacity="0.6" radius="0.06"
+        position="0.25 -0.2125 0.02"></a-circle>
+
+      <!-- Cartão onde aparece a pista tocada (começa escondido) -->
+      <a-image id="cartao-pista" src="#img-pista-lanterna" width="0.85" height="0.4"
+        position="0 0.42 0.15" visible="false"></a-image>
     </a-entity>
 
     <!-- PROVA B (1): bilhete manuscrito

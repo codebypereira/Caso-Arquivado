@@ -48,10 +48,51 @@ Conceitos:
   o y é positivo para cima, e o z é a altura acima do papel.
 - Podemos agrupar objetos dentro de um `a-entity` e animar o grupo todo (é o que faz o astrolábio).
 
+## Passo 3: o suspeito em 3D a andar no mapa (FEITO)
+
+Objetivo: usar um modelo 3D em GLB com animação (requisito do enunciado) e movê-lo pelo mapa.
+
+Ficheiros novos:
+- `suspeito.glb`: o modelo do suspeito (CesiumMan, © Cesium, licença CC BY 4.0, dos exemplos glTF da Khronos).
+  Pôr nos créditos do relatório.
+- `libs/aframe-extras-7.2.0.min.js`: traz o `animation-mixer`, que toca a animação de andar que vem dentro do GLB.
+
+O que mudou no `index.html`:
+- `a-assets` com um `a-asset-item`: carrega o GLB uma vez, no início, com o id `mdl-suspeito`.
+- Na prova C, uma entidade com `gltf-model="#mdl-suspeito"`, `scale` (tamanho) e `rotation` (de perfil).
+- `animation-mixer`: o boneco mexe as pernas.
+- Dois `animation` encadeados: `animation__ida` (Museu → Hotel) e `animation__fim` (Hotel → Cais).
+  Cada um começa quando o outro acaba (`startEvents: animationcomplete__...`), por isso ficam em ciclo.
+  O primeiro também começa com `model-loaded`, que é quando o modelo acaba de carregar.
+
+Conceitos:
+- Um mesmo elemento pode ter várias animações se tiverem nomes diferentes (`animation__nome`).
+- Se um modelo não aparecer, quase sempre é o tamanho: experimentar `scale` 1, 0.1 ou 0.01.
+
+## Passo 4: tocar nas pistas da cena do crime (FEITO)
+
+Objetivo: a primeira interação. Na prova A há 3 círculos vermelhos sobre os objetos da foto
+(lanterna, molde de cera, pegadas). Ao tocar num, aparece um cartão com a pista e o círculo fica verde.
+
+Ficheiros novos:
+- `app.js`: o nosso primeiro JavaScript. Cria o componente `pista`.
+- `pista-lanterna.png`, `pista-cera.png`, `pista-pegadas.png`: os cartões com o texto de cada pista.
+
+O que mudou no `index.html`:
+- A câmara ganhou `cursor="rayOrigin: mouse"`: deteta toques/cliques no ecrã sobre objetos 3D.
+- `raycaster="objects: .clicavel; far: 100000"`: só testa objetos com a classe `clicavel`.
+  O `far` alto é obrigatório porque o MindAR põe as provas a mais de 1000 unidades da câmara.
+- 3 `a-circle` com `class="clicavel"` e `pista="imagem: #img-pista-..."`.
+- Um `a-image` com id `cartao-pista`, escondido (`visible="false"`), onde aparece a pista tocada.
+
+Conceitos:
+- Um **componente** do A-Frame (`AFRAME.registerComponent`) é um comportamento que usamos como atributo no HTML.
+  O `schema` diz que dados recebe (aqui, a imagem), e o `init` corre quando o elemento é criado.
+- O evento `click` funciona tanto com o rato como com o dedo no telemóvel.
+- O texto das pistas está em imagens (PNG) porque o texto 3D do A-Frame não mostra bem os acentos.
+
 ## Próximos passos
 
-3. O modelo GLB do suspeito a andar no mapa.
-4. Tocar nas pistas da cena do crime.
 5. A lanterna UV e o depoimento em áudio.
 6. Ecrã inicial, botões e acusação.
 7. Testar no telemóvel, publicar no GitHub Pages, vídeo e relatório.
