@@ -1,0 +1,47 @@
+/* Caso Arquivado - estilo da interface (por cima da câmara) */
+
+body { margin: 0; font-family: system-ui, sans-serif; color: #2a211a; }
+[hidden] { display: none !important; }
+
+/* esconde o botão de ecrã inteiro do A-Frame, que ficava por cima dos nossos botões */
+.a-enter-vr, .a-enter-ar { display: none !important; }
+
+button { min-height: 50px; border: 0; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
+
+/* ---------- Ecrã inicial ---------- */
+#ecra-inicial {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: #2a211a;
+}
+.cartao {
+  max-width: 360px; background: #f4ecd8; border-radius: 8px; padding: 24px; text-align: center;
+}
+.cartao h1 { font-family: Georgia, serif; margin: 0 0 4px; }
+.cartao p { line-height: 1.4; }
+.vermelho { background: #9e1b1b; color: white; width: 100%; }
+
+/* ---------- Dica no meio do ecrã ---------- */
+#dica {
+  position: fixed; top: 45%; left: 50%; transform: translateX(-50%); z-index: 10;
+  background: rgba(42, 33, 26, 0.85); color: #f4ecd8; padding: 12px 18px; border-radius: 12px;
+}
+
+/* ---------- Botão Acusar (sempre no topo) ---------- */
+#btn-acusar { position: fixed; top: 10px; right: 10px; z-index: 10; padding: 0 18px; width: auto; }
+
+/* ---------- Barras de cada prova (em baixo) ---------- */
+.barra {
+  position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 10;
+  display: flex; gap: 8px; align-items: center;
+  background: rgba(244, 236, 216, 0.95); border-radius: 14px; padding: 10px;
+}
+.barra button { flex: 1; background: #e6d8b8; color: #2a211a; }
+.barra p { margin: 0; flex: 1; text-align: center; }
+
+/* ---------- Janelas (acusação e final) ---------- */
+dialog { max-width: 360px; border: 0; border-radius: 8px; background: #f4ecd8; padding: 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+dialog h2 { font-family: Georgia, serif; margin-top: 0; }
+.suspeito { display: block; width: 100%; margin-bottom: 8px; background: white; text-align: left; padding: 10px; }
+.suspeito span { display: block; font-weight: normal; font-size: 14px; }

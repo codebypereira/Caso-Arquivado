@@ -112,7 +112,30 @@ Conceitos:
 - A voz depende do telemóvel: se não tiver voz pt-PT, usa outra voz portuguesa ou a predefinida.
   No relatório, podem dizer que numa versão final gravariam uma voz real em MP3.
 
+## Passo 6: ecrã inicial, interface e acusação (FEITO)
+
+Objetivo: transformar os testes numa experiência completa, com início, ajuda e final.
+
+Ficheiro novo:
+- `estilo.css`: todo o estilo da interface (o `style` que estava no `index.html` passou para aqui).
+
+O que mudou:
+- **Ecrã inicial** com a história e o botão "Abrir o processo". A câmara só liga quando se carrega nele
+  (`autoStart: false` no `a-scene` e `start()` no `app.js`). Isto também ajuda no telemóvel, que pede um toque
+  antes de deixar usar câmara e som.
+- **Dica** "Aponta a câmara para uma das provas", que desaparece quando uma prova é vista.
+- **Uma barra por prova**: texto de ajuda na cena e no mapa, os 2 botões no bilhete.
+  O componente `mostrar-botoes` passou a ser usado nas 3 provas.
+- **Botão Acusar** sempre no topo. Abre uma janela (`dialog`) com os 3 suspeitos.
+  A acusação certa mostra "Caso resolvido!"; uma errada mostra uma dica.
+
+Conceitos:
+- O evento `arReady` do MindAR avisa quando a câmara está pronta.
+- `dialog` é uma janela do próprio HTML: abre-se com `showModal()` e fecha-se com `close()`.
+- No `app.js`, os botões dos suspeitos são criados com `document.createElement` a partir de uma lista (`SUSPEITOS`).
+
+Com este passo, a experiência cumpre todos os requisitos do enunciado.
+
 ## Próximos passos
 
-6. Ecrã inicial, botões e acusação.
 7. Testar no telemóvel, publicar no GitHub Pages, vídeo e relatório.

@@ -3,17 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caso Arquivado - passo 5</title>
+  <title>Caso Arquivado - passo 6</title>
 
-  <!-- Estilo dos botões por cima da câmara (no passo 6 passamos isto para um ficheiro CSS) -->
-  <style>
-    .barra { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 10;
-             display: flex; gap: 8px; }
-    .barra button { flex: 1; min-height: 52px; border: 0; border-radius: 12px; font-size: 16px;
-                    font-weight: bold; background: #f4ecd8; color: #2a211a; }
-    /* esconde o botão de ecrã inteiro do A-Frame, que ficava por cima dos nossos botões */
-    .a-enter-vr, .a-enter-ar { display: none !important; }
-  </style>
+  <!-- O estilo da interface está agora num ficheiro à parte -->
+  <link rel="stylesheet" href="estilo.css">
 
   <!-- A-Frame: cria a cena 3D com tags HTML -->
   <script src="libs/aframe-1.5.0.min.js"></script>
@@ -25,14 +18,54 @@
   <script src="app.js"></script>
 </head>
 <body>
-  <!-- Botões da prova B. Começam escondidos (hidden) e aparecem quando a câmara vê o bilhete. -->
+  <!-- ===== INTERFACE (HTML por cima da câmara) ===== -->
+
+  <!-- Ecrã inicial: a câmara só liga quando se carrega no botão -->
+  <section id="ecra-inicial">
+    <div class="cartao">
+      <p>Polícia Judiciária · Processo 47/1987</p>
+      <h1>Caso Arquivado</h1>
+      <p>Em 1987, o astrolábio do Museu do Mar desapareceu e o caso ficou sem culpado.
+         Aponta a câmara para as 3 provas, descobre as pistas e acusa o responsável.</p>
+      <button id="btn-iniciar" class="vermelho">Abrir o processo</button>
+    </div>
+  </section>
+
+  <!-- Dica enquanto a câmara não vê nenhuma prova -->
+  <div id="dica" hidden>Aponta a câmara para uma das provas</div>
+
+  <!-- Botão de acusar, sempre visível depois de começar -->
+  <button id="btn-acusar" class="vermelho" hidden>⚖️ Acusar</button>
+
+  <!-- Barra de cada prova (aparece só quando a câmara vê essa prova) -->
+  <div id="botoes-cena" class="barra" hidden>
+    <p>Toca nos círculos vermelhos para examinar os objetos.</p>
+  </div>
   <div id="botoes-bilhete" class="barra" hidden>
     <button id="btn-uv">🔦 Lanterna UV</button>
     <button id="btn-depoimento">🎙️ Ouvir depoimento</button>
   </div>
+  <div id="botoes-mapa" class="barra" hidden>
+    <p>Segue o percurso do suspeito na noite do crime.</p>
+  </div>
 
-  <!-- targets.mind tem agora as 3 provas, por esta ordem: 0 = cena, 1 = bilhete, 2 = mapa -->
-  <a-scene mindar-image="imageTargetSrc: targets.mind" vr-mode-ui="enabled: false">
+  <!-- Janela da acusação (os botões dos suspeitos são criados no app.js) -->
+  <dialog id="janela-acusacao">
+    <h2>Quem levou o astrolábio?</h2>
+    <div id="lista-suspeitos"></div>
+    <button id="btn-cancelar">Ainda não sei</button>
+  </dialog>
+
+  <!-- Janela do final -->
+  <dialog id="janela-final">
+    <h2 id="final-titulo"></h2>
+    <p id="final-texto"></p>
+    <button id="btn-fechar-final" class="vermelho">Voltar às provas</button>
+  </dialog>
+
+  <!-- ===== CENA RA ===== -->
+  <!-- autoStart: false = a câmara não liga sozinha; liga com o botão "Abrir o processo" -->
+  <a-scene mindar-image="imageTargetSrc: targets.mind; autoStart: false" vr-mode-ui="enabled: false">
 
     <!-- Ficheiros carregados uma vez, no início -->
     <a-assets>
@@ -53,7 +86,7 @@
 
     <!-- PROVA A (0): fotografia da cena do crime
          O astrolábio roubado aparece a rodar por cima da vitrine vazia -->
-    <a-entity mindar-image-target="targetIndex: 0">
+    <a-entity mindar-image-target="targetIndex: 0" mostrar-botoes="painel: botoes-cena">
       <a-entity position="0 0.17 0.1" animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
         <a-torus radius="0.09" radius-tubular="0.008" color="gold"></a-torus>
         <a-torus radius="0.07" radius-tubular="0.006" color="gold" rotation="0 90 0"></a-torus>
@@ -85,7 +118,7 @@
     <!-- PROVA C (2): mapa da vila
          Três esferas marcam o percurso: Museu (vermelho), Hotel Central (laranja) e Cais (azul).
          O suspeito (modelo GLB) caminha do Museu ao Hotel e do Hotel ao Cais, sempre em repetição. -->
-    <a-entity mindar-image-target="targetIndex: 2">
+    <a-entity mindar-image-target="targetIndex: 2" mostrar-botoes="painel: botoes-mapa">
       <a-sphere color="red" radius="0.03" position="-0.3 0.263 0.03"></a-sphere>
       <a-sphere color="orange" radius="0.03" position="-0.075 -0.05 0.03"></a-sphere>
       <a-sphere color="blue" radius="0.03" position="0.262 -0.312 0.03"></a-sphere>
