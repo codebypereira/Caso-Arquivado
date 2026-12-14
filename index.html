@@ -3,25 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caso Arquivado - passo 2</title>
+  <title>Caso Arquivado - passo 3</title>
 
   <!-- A-Frame: cria a cena 3D com tags HTML -->
   <script src="libs/aframe-1.5.0.min.js"></script>
   <!-- MindAR: liga a câmara e reconhece as imagens -->
   <script src="libs/mindar-image-aframe-1.2.5.prod.js"></script>
-  <style>
-    /* No PC, espelha a webcam e as pistas 3D em conjunto. */
-    @media (hover: hover) and (pointer: fine) {
-      body > video,
-      a-scene > canvas.a-canvas {
-        transform: scaleX(-1);
-      }
-    }
-  </style>
+  <!-- aframe-extras: traz o animation-mixer, que toca as animações que vêm dentro do GLB -->
+  <script src="libs/aframe-extras-7.2.0.min.js"></script>
 </head>
 <body>
   <!-- targets.mind tem agora as 3 provas, por esta ordem: 0 = cena, 1 = bilhete, 2 = mapa -->
   <a-scene mindar-image="imageTargetSrc: targets.mind" vr-mode-ui="enabled: false">
+
+    <!-- Ficheiros carregados uma vez, no início -->
+    <a-assets>
+      <a-asset-item id="mdl-suspeito" src="suspeito.glb"></a-asset-item>
+    </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
     <a-light type="ambient" intensity="1"></a-light>
@@ -43,12 +41,27 @@
     </a-entity>
 
     <!-- PROVA C (2): mapa da vila
-         Três esferas nos locais do percurso: Museu, Hotel Central e Cais
-         (no passo 3 o suspeito em 3D vai andar entre estes pontos) -->
+         Três esferas marcam o percurso: Museu (vermelho), Hotel Central (laranja) e Cais (azul).
+         O suspeito (modelo GLB) caminha do Museu ao Hotel e do Hotel ao Cais, sempre em repetição. -->
     <a-entity mindar-image-target="targetIndex: 2">
       <a-sphere color="red" radius="0.03" position="-0.3 0.263 0.03"></a-sphere>
       <a-sphere color="orange" radius="0.03" position="-0.075 -0.05 0.03"></a-sphere>
       <a-sphere color="blue" radius="0.03" position="0.262 -0.312 0.03"></a-sphere>
+
+      <!-- O suspeito:
+           - gltf-model: o modelo 3D (CesiumMan, ~1.5 de altura, por isso scale 0.12 = ~0.18 do cartão)
+           - rotation 0 90 0: fica de perfil, virado para a direita (para onde caminha)
+           - animation-mixer: toca a animação de andar que vem dentro do GLB
+           - animation__ida: Museu -> Hotel (4 s). Começa quando o modelo acaba de carregar (model-loaded)
+             e outra vez sempre que o outro troço acaba
+           - animation__fim: Hotel -> Cais (4 s). Começa quando a ida acaba
+           Assim os dois troços ficam em ciclo, sem precisar de JavaScript. -->
+      <a-entity gltf-model="#mdl-suspeito" scale="0.12 0.12 0.12" rotation="0 90 0"
+        position="-0.3 0.263 0.02"
+        animation-mixer
+        animation__ida="property: position; from: -0.3 0.263 0.02; to: -0.075 -0.05 0.02; dur: 4000; easing: linear; startEvents: model-loaded, animationcomplete__fim"
+        animation__fim="property: position; from: -0.075 -0.05 0.02; to: 0.262 -0.312 0.02; dur: 4000; easing: linear; startEvents: animationcomplete__ida">
+      </a-entity>
     </a-entity>
 
   </a-scene>
