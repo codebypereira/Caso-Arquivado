@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caso Arquivado - passo 1</title>
+
+  <!-- A-Frame: cria a cena 3D com tags HTML -->
+  <script src="libs/aframe-1.5.0.min.js"></script>
+  <!-- MindAR: liga a câmara e reconhece as imagens -->
+  <script src="libs/mindar-image-aframe-1.2.5.prod.js"></script>
+</head>
+<body>
+  <!-- mindar-image: ficheiro com as imagens "compiladas" que a câmara vai procurar -->
+  <a-scene mindar-image="imageTargetSrc: targets.mind" vr-mode-ui="enabled: false">
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- PROVA A (imagem 0 do targets.mind): tudo o que estiver aqui dentro aparece em cima dela.
+         Medidas: 1 = largura da imagem. O centro da imagem é o ponto 0 0 0. -->
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <!-- Um cubo vermelho a rodar, só para provar que o reconhecimento funciona -->
+      <a-box color="red" width="0.3" height="0.3" depth="0.3" position="0 0 0.15"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 3000"></a-box>
+    </a-entity>
+
+  </a-scene>
+</body>
+</html>
