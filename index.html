@@ -9,6 +9,15 @@
   <script src="libs/aframe-1.5.0.min.js"></script>
   <!-- MindAR: liga a câmara e reconhece as imagens -->
   <script src="libs/mindar-image-aframe-1.2.5.prod.js"></script>
+  <style>
+    /* No PC, espelha a webcam e as pistas 3D em conjunto. */
+    @media (hover: hover) and (pointer: fine) {
+      body > video,
+      a-scene > canvas.a-canvas {
+        transform: scaleX(-1);
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- targets.mind tem agora as 3 provas, por esta ordem: 0 = cena, 1 = bilhete, 2 = mapa -->
